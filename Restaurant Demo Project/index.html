@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            padding: 15px 0;
+            position: relative;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 50px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #000;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffeaa7, #ff8e8e);
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        .cta-button {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 8px;
+            background: #000;
+            margin: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3), 0 -4px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Second Section */
+        .section-two {
+            background: linear-gradient(135deg, #ffeaa7, #ff8e8e);
+            padding: 80px 0;
+        }
+
+        .section-two-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            height: 400px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:first-child {
+            grid-row: span 2;
+        }
+
+        .section-two-content {
+            background: #ff6b6b;
+            padding: 40px;
+            border-radius: 15px;
+            color: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-two-content .subtitle {
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-two-content h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .section-two-content .cta-link {
+            display: inline-flex;
+            align-items: center;
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .section-two-content .cta-link:hover {
+            transform: translateX(5px);
+        }
+
+        .section-two-content .cta-link::after {
+            content: "→";
+            margin-left: 10px;
+            font-size: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #ff6b6b;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 20px 0;
+                gap: 20px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image img {
+                height: 300px;
+            }
+
+            .section-two-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section-two-content h2 {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-two-content {
+                padding: 30px 20px;
+            }
+
+            .section-two-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .gallery-grid {
+                height: 300px;
+                gap: 10px;
+            }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .section-two-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#food">Food</a></li>
+                <li><a href="#restaurant">Restaurant</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>LOREM IPSUM</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique. Maecenas mattis quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam ut tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, ut tincidunt erat pretium. Sed pulvinar, massa ac porta viverra.</p>
+                <button class="cta-button">Click Me</button>
+            </div>
+            <div class="hero-image">
+                <img src="c:\Users\Jeevan Shankar\OneDrive\Desktop\Restaurant Demo Project\Images\WhatsApp Image 2025-09-16 at 22.19.55_2805a05e.jpg" alt="Delicious burger with fries">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Second Section -->
+    <section class="section-two">
+        <div class="section-two-container">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="c:\Users\Jeevan Shankar\OneDrive\Desktop\Restaurant Demo Project\Images\WhatsApp Image 2025-09-16 at 22.19.53_7bcfb5ca.jpg" alt="Restaurant interior">
+                </div>
+                <div class="gallery-item">
+                    <img src="c:\Users\Jeevan Shankar\OneDrive\Desktop\Restaurant Demo Project\Images\WhatsApp Image 2025-09-16 at 22.19.54_ba146403.jpg" alt="Delicious food spread">
+                </div>
+                <div class="gallery-item">
+                    <img src="c:\Users\Jeevan Shankar\OneDrive\Desktop\Restaurant Demo Project\Images\WhatsApp Image 2025-09-16 at 22.19.53_b89addc4.jpg" alt="Restaurant atmosphere">
+                </div>
+            </div>
+            <div class="section-two-content">
+                <div class="subtitle">LOREM IPSUM</div>
+                <h2>LOREM IPSUM SET ADEMIR</h2>
+                <a href="#" class="cta-link">Click</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link (mobile)
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
